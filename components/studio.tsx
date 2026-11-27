@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type InputHTMLAttributes, type ReactNode } from "react"
+import { useRef, useState, type InputHTMLAttributes, type ReactNode } from "react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -90,11 +90,12 @@ function parseTime(value: string): { hour: number; minute: number } | null {
 
 export function Studio() {
   const [form, setForm] = useState<FormState>(INITIAL)
-  const [seed, setSeed] = useState(0)
   const [result, setResult] = useState<Proposal | null>(null)
   const [error, setError] = useState("")
   const [selected, setSelected] = useState<ProposedName | null>(null)
   const [copied, setCopied] = useState("")
+  const seedRef = useRef(0)
+  const requestKey = useRef("")
 
   function patch(partial: Partial<FormState>) {
     setForm((current) => ({ ...current, ...partial }))
@@ -109,7 +110,30 @@ export function Studio() {
     }))
   }
 
-  function submit(next: FormState = form, nextSeed = 0) {
+  function requestSignature(next: FormState) {
+    return JSON.stringify({
+      mode: next.mode,
+      surname: next.surname.trim(),
+      gender: next.gender,
+      date: next.date,
+      time: next.time,
+      givenLength: next.givenLength,
+      brandLength: next.brandLength,
+      styles: next.styles,
+      prefer: next.prefer.trim(),
+      avoid: next.avoid.trim(),
+      industryId: next.industryId,
+      founderDate: next.founderDate,
+      founderTime: next.founderTime,
+      strokes: next.strokes,
+    })
+  }
+
+  function submit(next: FormState = form, nextSeed?: number) {
+    const signature = requestSignature(next)
+    const seedToUse = nextSeed ?? (signature === requestKey.current ? seedRef.current + 1 : 0)
+    requestKey.current = signature
+    seedRef.current = seedToUse
     const birth = next.mode === "child" ? parseDate(next.date) : parseDate(next.founderDate)
     const clock = parseTime(next.mode === "child" ? next.time : next.founderTime)
     if (next.mode === "child" && !birth) {
@@ -136,10 +160,9 @@ export function Studio() {
       prefer: next.prefer,
       avoid: next.avoid,
       industryId: next.industryId,
-      seed: nextSeed,
+      seed: seedToUse,
       strokeOverrides: strokes,
     })
-    setSeed(nextSeed)
     setError(proposal.error || "")
     setResult(proposal)
     setSelected(null)
@@ -186,7 +209,7 @@ export function Studio() {
           className="h-fit border border-border bg-card p-4 shadow-[0_1px_0_rgba(80,50,20,0.04)] md:p-5"
           onSubmit={(event) => {
             event.preventDefault()
-            submit(form, 0)
+            submit(form)
           }}
         >
           <Tabs
@@ -390,7 +413,7 @@ export function Studio() {
               <Reading result={result} />
               <div className="flex items-center justify-between gap-3">
                 <h2 className="font-serif text-2xl">八个推荐名字</h2>
-                <Button type="button" variant="outline" className="h-10" onClick={() => submit(form, seed + 1)}>
+                <Button type="button" variant="outline" className="h-10" onClick={() => submit(form, seedRef.current + 1)}>
                   再取一批
                 </Button>
               </div>

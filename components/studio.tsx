@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type InputHTMLAttributes, type ReactNode } from "react"
+import { flushSync } from "react-dom"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -93,11 +94,27 @@ function roleLabel(role: ProposedName["givenChars"][number]["role"]) {
   return "兼"
 }
 
+function transitionName(text: string) {
+  return `nm${[...text].map((char) => char.codePointAt(0)!.toString(16)).join("")}`
+}
+
+function reveal(update: () => void) {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  if (!reduce && typeof document.startViewTransition === "function") {
+    document.startViewTransition(() => {
+      flushSync(update)
+    })
+    return
+  }
+  update()
+}
+
 export function Studio() {
   const [form, setForm] = useState<FormState>(INITIAL)
   const [result, setResult] = useState<Proposal | null>(null)
   const [error, setError] = useState("")
   const [selected, setSelected] = useState<ProposedName | null>(null)
+  const [flight, setFlight] = useState<string | null>(null)
   const [copied, setCopied] = useState("")
   const seedRef = useRef(0)
   const requestKey = useRef("")
@@ -443,7 +460,17 @@ export function Studio() {
               <ul className="name-board">
                 {result.names.map((name) => (
                   <li key={name.text}>
-                    <NameRow name={name} onOpen={() => setSelected(name)} />
+                    <NameRow
+                      name={name}
+                      flying={flight === name.text && selected?.text !== name.text}
+                      onOpen={() => {
+                        flushSync(() => setFlight(name.text))
+                        reveal(() => {
+                          setSelected(name)
+                          setFlight(null)
+                        })
+                      }}
+                    />
                   </li>
                 ))}
               </ul>
@@ -476,12 +503,29 @@ export function Studio() {
         </p>
       </section>
 
-      <Dialog open={!!selected} onOpenChange={(open) => !open && setSelected(null)}>
+      <Dialog
+        open={!!selected}
+        onOpenChange={(open) => {
+          if (open || !selected) return
+          const text = selected.text
+          reveal(() => {
+            setSelected(null)
+            setFlight(text)
+          })
+          window.setTimeout(() => setFlight(null), 560)
+        }}
+      >
         <DialogContent
           className="name-dialog max-h-[88vh] overflow-y-auto sm:max-w-2xl"
           initialFocus={() => document.querySelector<HTMLElement>(".name-lockup")}
         >
-          {selected ? <NameDetail name={selected} copied={copied === selected.text} onCopy={() => copy(selected.text)} /> : null}
+          {selected ? (
+            <NameDetail
+              name={selected}
+              copied={copied === selected.text}
+              onCopy={() => copy(selected.text)}
+            />
+          ) : null}
         </DialogContent>
       </Dialog>
     </div>
@@ -534,21 +578,18 @@ function Reading({ result }: { result: Proposal }) {
               </div>
             ))}
             {chart.pillars.length < 4 ? (
-              <div className="pillar">
+              <div className="pillar is-open">
                 <p className="pillar-label">时柱</p>
-                <div className="loose-spool" aria-hidden="true">
-                  <span className="flange" />
-                  <span className="loose-thread" />
-                </div>
+                <p className="pillar-gan pillar-open">未定</p>
                 <p className="pillar-wx">时辰未定</p>
               </div>
             ) : null}
           </div>
           <p className="summary">{chart.summary}</p>
           <p className="animal">{chart.animalNote}</p>
-          <div className="bobbins">
+          <div className="meters">
             {(Object.keys(chart.scores) as Element[]).map((element) => (
-              <Bobbin
+              <ScoreMark
                 key={element}
                 element={element}
                 value={chart.scores[element]}
@@ -579,7 +620,7 @@ function Reading({ result }: { result: Proposal }) {
   )
 }
 
-function Bobbin({
+function ScoreMark({
   element,
   value,
   max,
@@ -590,10 +631,10 @@ function Bobbin({
   max: number
   favored: boolean
 }) {
-  const width = Math.max(12, (value / max) * 100)
+  const height = Math.max(18, (value / max) * 100)
   return (
     <div
-      className="bobbin"
+      className="meter"
       role="meter"
       aria-valuemin={0}
       aria-valuemax={Math.round(max * 10) / 10}
@@ -601,20 +642,16 @@ function Bobbin({
       aria-valuetext={`${element} ${value.toFixed(1)}${favored ? "，喜用" : ""}`}
       aria-label={element}
     >
-      <span className="bobbin-name" style={{ color: WX[element] }}>
+      <span className="meter-well" aria-hidden="true">
+        <span
+          className={favored ? "meter-fill is-doubled" : "meter-fill"}
+          style={{ height: `${height}%`, background: WX[element] }}
+        />
+      </span>
+      <span className="meter-name" style={{ color: WX[element] }}>
         {element}
       </span>
-      <span className="spool" aria-hidden="true">
-        <span className="flange" />
-        <span className="barrel">
-          <span className={`wind${favored ? " is-doubled" : ""}`} style={{ width: `${width}%`, flex: "none" }}>
-            <span className="strand" style={{ background: WX[element] }} />
-            {favored ? <span className="strand" style={{ background: WX[element] }} /> : null}
-          </span>
-        </span>
-        <span className="flange" />
-      </span>
-      <span className="bobbin-value">{value.toFixed(1)}</span>
+      <span className="meter-value">{value.toFixed(1)}</span>
     </div>
   )
 }
@@ -627,12 +664,20 @@ function splitName(name: ProposedName) {
   return { surname: chars.slice(0, chars.length - given.length).join(""), glyphs: name.givenChars }
 }
 
-function NameRow({ name, onOpen }: { name: ProposedName; onOpen: () => void }) {
+function NameRow({
+  name,
+  flying,
+  onOpen,
+}: {
+  name: ProposedName
+  flying: boolean
+  onOpen: () => void
+}) {
   const { surname, glyphs } = splitName(name)
   const cited = name.givenChars.filter((glyph) => glyph.cite)
   return (
     <button type="button" className="name-row" onClick={onOpen}>
-      <span className="lockup">
+      <span className="lockup" style={{ viewTransitionName: flying ? transitionName(name.text) : "none" }}>
         {surname ? <span className="surname">{surname}</span> : null}
         <span className="pair">
           {glyphs.map((glyph) => (
@@ -660,7 +705,9 @@ function NameDetail({ name, copied, onCopy }: { name: ProposedName; copied: bool
   return (
     <>
       <DialogHeader>
-        <DialogTitle className="name-lockup">{name.text}</DialogTitle>
+        <DialogTitle className="name-lockup" style={{ viewTransitionName: transitionName(name.text) }}>
+          {name.text}
+        </DialogTitle>
         <DialogDescription>{name.pinyin}</DialogDescription>
       </DialogHeader>
       <p className="lead">{name.narrative}</p>

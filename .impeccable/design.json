@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T06:55:00.000Z",
+  "title": "Design System: 问名 · 青囊起名",
+  "extensions": {
+    "colorMeta": {
+      "pine": {
+        "role": "primary",
+        "displayName": "Pine dye",
+        "canonical": "#14352c",
+        "tonalRamp": ["#071612", "#0e2821", "#14352c", "#1f5244", "#3d7362", "#6fa090", "#b7d4c8", "#e7f3ee"]
+      },
+      "on-pine": {
+        "role": "primary",
+        "displayName": "On pine",
+        "canonical": "#f4f2eb",
+        "tonalRamp": ["#2a2822", "#4a4740", "#6e6a60", "#948f84", "#b7b2a6", "#d4cfc3", "#e8e4da", "#f4f2eb"]
+      },
+      "flax": {
+        "role": "neutral",
+        "displayName": "Flax",
+        "canonical": "#e4e3dc",
+        "tonalRamp": ["#1c1c18", "#3a3934", "#5c5b54", "#85847b", "#b0afa5", "#d0cfc6", "#e4e3dc", "#f7f6f2"]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "#f7f6f2",
+        "tonalRamp": ["#1c1c18", "#3a3934", "#5c5b54", "#85847b", "#b0afa5", "#d8d7d0", "#ecebe6", "#f7f6f2"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1a1916",
+        "tonalRamp": ["#1a1916", "#2e2c28", "#4a4742", "#6e6a62", "#948f86", "#bdb8ae", "#e0dcd4", "#f7f6f2"]
+      },
+      "quiet": {
+        "role": "neutral",
+        "displayName": "Quiet",
+        "canonical": "#3e4a44",
+        "tonalRamp": ["#121815", "#1e2a25", "#3e4a44", "#5c6e66", "#7d948a", "#a8c0b6", "#d3e3da", "#eef5f1"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#c8c6bc",
+        "tonalRamp": ["#2a2924", "#4a4840", "#6e6c62", "#948f84", "#b0aca0", "#c8c6bc", "#e0ded6", "#f4f3ee"]
+      },
+      "wood": {
+        "role": "data",
+        "displayName": "Wood",
+        "canonical": "#1b6b3a",
+        "tonalRamp": ["#06210f", "#0e3d1e", "#1b6b3a", "#2f8a50", "#4eaa6e", "#7dc498", "#b7e4c8", "#e5f6ec"]
+      },
+      "fire": {
+        "role": "data",
+        "displayName": "Fire",
+        "canonical": "#9e3428",
+        "tonalRamp": ["#2c0c08", "#5c1812", "#9e3428", "#c44b3c", "#e07a6c", "#f0aea4", "#f8d4ce", "#fdf1ef"]
+      },
+      "earth": {
+        "role": "data",
+        "displayName": "Earth",
+        "canonical": "#8a5a16",
+        "tonalRamp": ["#241604", "#4a2e08", "#8a5a16", "#b07828", "#d4a04a", "#e8c888", "#f6e4c4", "#fbf6ec"]
+      },
+      "metal": {
+        "role": "data",
+        "displayName": "Metal",
+        "canonical": "#5e584f",
+        "tonalRamp": ["#161410", "#2e2a24", "#5e584f", "#7d756a", "#a39a8e", "#c8c0b4", "#e6e1d8", "#f6f4f0"]
+      },
+      "water": {
+        "role": "data",
+        "displayName": "Water",
+        "canonical": "#1a4a70",
+        "tonalRamp": ["#061420", "#0c2c48", "#1a4a70", "#2f6a98", "#5a94c0", "#8fb8d8", "#c5dff0", "#eaf4fb"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Product name in the pine bar." },
+      "headline": { "displayName": "Headline", "purpose": "Empty-state promise and the name-list heading." },
+      "title": { "displayName": "Title", "purpose": "The characters of a recommended name." },
+      "body": { "displayName": "Body", "purpose": "Explanations and notes." },
+      "label": { "displayName": "Label", "purpose": "Field labels and tabular scores." }
+    },
+    "shadows": [
+      {
+        "name": "dialog",
+        "value": "0 18px 40px rgb(20 53 44 / 0.18)",
+        "purpose": "The open name only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "wind-on",
+        "value": "680ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The bobbin thread winds once when a chart appears."
+      }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "420px" },
+      { "name": "names", "value": "720px" },
+      { "name": "studio", "value": "960px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "起名 and copy.",
+      "html": "<button class=\"ds-btn-primary\">起名</button>",
+      "css": ".ds-btn-primary { height: 44px; padding: 0 16px; border: 0; border-radius: 2px; background: #14352c; color: #f4f2eb; font: 700 0.875rem/1.2 'Noto Sans SC', sans-serif; } .ds-btn-primary:hover { background: #0e2821; } .ds-btn-primary:focus-visible { outline: 2px solid #14352c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "填入一组示例 and 再取一批.",
+      "html": "<button class=\"ds-btn-secondary\">再取一批</button>",
+      "css": ".ds-btn-secondary { height: 40px; padding: 0 16px; border: 1px solid #c8c6bc; border-radius: 2px; background: #f7f6f2; color: #1a1916; font: 500 0.875rem/1.2 'Noto Sans SC', sans-serif; } .ds-btn-secondary:hover { background: #e7f0eb; } .ds-btn-secondary:focus-visible { outline: 2px solid #14352c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "button-secondary",
+      "description": "Hour and style toggles.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\">清雅</button>",
+      "css": ".ds-chip { min-height: 36px; padding: 4px 8px; border: 1px solid #c8c6bc; background: #f7f6f2; color: #1a1916; font: 500 0.8125rem/1.2 'Noto Sans SC', sans-serif; } .ds-chip[aria-pressed=true] { background: #14352c; border-color: #14352c; color: #f4f2eb; } .ds-chip:focus-visible { outline: 2px solid #14352c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "button-secondary",
+      "description": "Surname, date, and time.",
+      "html": "<input class=\"ds-input\" placeholder=\"如陈，或欧阳\" />",
+      "css": ".ds-input { height: 44px; width: 100%; padding: 0 10px; border: 1px solid #b7b5ab; background: #f7f6f2; color: #1a1916; caret-color: #14352c; font: 400 1rem/1.4 'Noto Sans SC', sans-serif; } .ds-input::placeholder { color: #4d5b54; } .ds-input:focus-visible { outline: 2px solid #14352c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Bobbin",
+      "kind": "custom",
+      "refersTo": "button-primary",
+      "description": "Element score as a wound spool.",
+      "html": "<div class=\"ds-bobbin\"><span>木</span><span class=\"ds-spool\"><i class=\"ds-flange\"></i><i class=\"ds-barrel\"><i class=\"ds-wind\"></i></i><i class=\"ds-flange\"></i></span><span>3.4</span></div>",
+      "css": ".ds-bobbin { display: grid; grid-template-columns: 1.25rem 1fr auto; gap: 0.7rem; align-items: center; color: #1b6b3a; font: 700 1rem/1 'Noto Sans SC', sans-serif; } .ds-spool { display: flex; align-items: center; } .ds-flange { width: 0.55rem; height: 1.65rem; border-radius: 999px; background: #1a1916; } .ds-barrel { flex: 1; height: 0.9rem; display: flex; align-items: center; background: #e7e5dd; border-top: 1px solid #c8c6bc; border-bottom: 1px solid #c8c6bc; } .ds-wind { width: 62%; height: 0.42rem; background: #1b6b3a; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The thread shade card",
+    "overview": "The studio is the card a person uses to choose thread before anything is stitched. The ground is the cool inside of a cabinet, the header is one flat dye, and the five elements are wound bobbins whose thickness is the chart. A name is a pair of strands, root and wing, set in the same gothic as the form.\n\nThis replaces the cream-paper seal and the dark fortune temple. Daylight at a kitchen table decides the light ground. The page stays a form, a reading, and a list. The world contributes type, palette, density, and the bobbin.",
+    "keyCharacteristics": [
+      "One gothic, Noto Sans SC, ranked by size and weight.",
+      "Pine dye owns the header and the primary action. Sheets stay light.",
+      "Element color is data: wood, fire, earth, metal, water.",
+      "A bobbin shows amount by how far the thread is wound, a doubled strand for 喜用, and a loose end when the hour is unknown.",
+      "Controls are ordinary: tabs, fields, toggle buttons, a list, a dialog."
+    ],
+    "rules": [
+      {
+        "name": "The Dye Stays in the Shell Rule",
+        "body": "Pine is full strength in the header and the primary button. Reading sheets stay light. Do not tint the sheet until the text fails.",
+        "section": "colors"
+      },
+      {
+        "name": "The Thread Is the Data Rule",
+        "body": "Element color appears on bobbins, pillar labels, and 喜用 swatches. It does not color headings, buttons, or the page ground.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep pine at full strength in the header and the primary button.",
+      "Do keep element dyes on bobbins, pillar labels, and 喜用 swatches.",
+      "Do show 喜用 as a doubled strand and a missing hour as a loose end.",
+      "Do use Noto Sans SC for the form and the names.",
+      "Do keep factual Chinese copy, including the limits of the calculation."
+    ],
+    "donts": [
+      "Don't put a kicker or tracked eyebrow above a heading.",
+      "Don't use a cream ground, a display serif, or a cinnabar seal as the studio's identity.",
+      "Don't paint the page as a fortune temple, with gold, dragons, or a dark ground.",
+      "Don't draw the element chart as a row of plain progress bars. The flanges and the wound thread are the chart.",
+      "Don't add claims the calculation does not make."
+    ]
+  }
+}

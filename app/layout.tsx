@@ -3,10 +3,8 @@ import { PwaRegister } from "@/components/pwa-register"
 import "@fontsource/noto-sans-sc/chinese-simplified-400.css"
 import "@fontsource/noto-sans-sc/chinese-simplified-500.css"
 import "@fontsource/noto-sans-sc/chinese-simplified-700.css"
+import "@fontsource/noto-sans-sc/chinese-simplified-900.css"
 import "@fontsource/noto-sans-sc/latin-400.css"
-import "@fontsource/noto-serif-sc/chinese-simplified-600.css"
-import "@fontsource/noto-serif-sc/chinese-simplified-700.css"
-import "@fontsource/noto-serif-sc/latin-600.css"
 import "./globals.css"
 
 const assetBase = process.env.PAGES_EXPORT === "1" ? "/name_aura" : ""
@@ -34,7 +32,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f4efe4",
+  themeColor: "#14352c",
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
